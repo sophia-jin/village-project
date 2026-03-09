@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Press Start 2P", monospace;
+  background-color: #e8f4fd;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 393px;
+  min-height: 100vh;
+}
+
+/* Pixel-art style input card */
+.pixel-card {
+  position: relative;
+  background: white;
+  border: 3px solid #4a4a4a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.pixel-card input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  width: 100%;
+  color: #2c2c2c;
+}
+
+.pixel-card input::placeholder {
+  color: #999;
+}
+
+/* Pixel button styles */
+.pixel-btn {
+  background: #5b9bd5;
+  color: white;
+  border: 3px solid #3a7bbd;
+  border-radius: 6px;
+  padding: 14px 24px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.1s;
+  image-rendering: pixelated;
+}
+
+.pixel-btn:hover {
+  transform: scale(1.02);
+}
+
+.pixel-btn:active {
+  transform: scale(0.98);
+}
+
+.pixel-btn-outline {
+  background: white;
+  color: #2c2c2c;
+  border: 3px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 14px 24px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.1s;
+}
+
+.pixel-btn-outline:hover {
+  transform: scale(1.02);
+}
+
+/* Hair/face selection grid */
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.selection-item {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: transform 0.1s;
+}
+
+.selection-item:hover {
+  transform: scale(1.1);
+}
+
+.selection-item.selected {
+  border-color: #5b9bd5;
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(91, 155, 213, 0.3);
+}
+
+/* Color swatch */
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #4a4a4a;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch.selected {
+  border-color: #5b9bd5;
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(91, 155, 213, 0.3);
+}
+
+/* Speech bubble */
+.speech-bubble {
+  position: relative;
+  background: white;
+  border: 3px solid #4a4a4a;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 9px;
+  max-width: 220px;
+  margin: 8px;
+}
+
+/* Down arrow */
+.speech-bubble-down::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid #4a4a4a;
+}
+.speech-bubble-down::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 32px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid white;
+  z-index: 1;
+}
+
+/* Up arrow */
+.speech-bubble-up::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 12px solid #4a4a4a;
+}
+.speech-bubble-up::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 32px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid white;
+  z-index: 1;
+}
+
+/* Left arrow */
+.speech-bubble-left::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 12px solid #4a4a4a;
+}
+.speech-bubble-left::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 9px solid white;
+  z-index: 1;
+}
+
+/* Right arrow */
+.speech-bubble-right::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 10px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #4a4a4a;
+}
+.speech-bubble-right::before {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid white;
+  z-index: 1;
+}
+
+.welcome-cat {
+  margin: 8px;
+}
